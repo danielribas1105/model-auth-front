@@ -16,15 +16,17 @@ export interface TokenResponse {
 	access_token: string
 	refresh_token: string
 	token_type: string
+	expire_at: number // adicionado
 }
 
 export interface UserResponse {
 	id: string
+	name: string
 	email: string
-	full_name: string | null
-	is_active: boolean
-	is_verified: boolean
-	created_at: string
+	emailVerified: boolean
+	active: boolean
+	image: string | null
+	createdAt: string
 }
 
 async function apiFetch<T>(

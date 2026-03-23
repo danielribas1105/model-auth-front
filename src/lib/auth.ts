@@ -6,13 +6,6 @@ import { redirect } from "next/navigation"
 import { authApi } from "./api"
 
 const COOKIE_NAME = "auth_token"
-const COOKIE_OPTS = {
-	httpOnly: true,
-	secure: process.env.NODE_ENV === "production",
-	sameSite: "lax" as const,
-	path: "/",
-	maxAge: 60 * 30, // 30 min — matches backend ACCESS_TOKEN_EXPIRE_MINUTES
-}
 
 export async function login(
 	_prevState: { error?: string } | undefined,
@@ -24,7 +17,13 @@ export async function login(
 	try {
 		const tokens = await authApi.login({ email, password })
 		const cookieStore = await cookies()
-		cookieStore.set(COOKIE_NAME, tokens.access_token, COOKIE_OPTS)
+		cookieStore.set(COOKIE_NAME, tokens.access_token, {
+			httpOnly: true,
+			secure: process.env.NODE_ENV === "production",
+			sameSite: "lax",
+			path: "/",
+			maxAge: tokens.expire_at - Math.floor(Date.now() / 1000), // dinâmico
+		})
 	} catch (err: unknown) {
 		const message = err instanceof Error ? err.message : "Login failed"
 		return { error: message }

@@ -46,7 +46,7 @@ export default async function HomePage() {
 					<p className="text-indigo-200 text-sm font-medium uppercase tracking-wide mb-1">
 						Bem-vindo de volta
 					</p>
-					<h1 className="text-2xl font-bold">{user.full_name ?? user.email}</h1>
+					<h1 className="text-2xl font-bold">{user.name ?? user.email}</h1>
 				</div>
 
 				{/* User info card */}
@@ -57,18 +57,15 @@ export default async function HomePage() {
 					<dl className="space-y-3">
 						<InfoRow label="ID" value={user.id} mono />
 						<InfoRow label="E-mail" value={user.email} />
-						<InfoRow label="Nome" value={user.full_name ?? "—"} />
-						<InfoRow
-							label="Conta ativa"
-							value={user.is_active ? "Sim" : "Não"}
-						/>
+						<InfoRow label="Nome" value={user.name ?? "—"} />
+						<InfoRow label="Conta ativa" value={user.active ? "Sim" : "Não"} />
 						<InfoRow
 							label="Verificado"
-							value={user.is_verified ? "Sim" : "Não"}
+							value={user.emailVerified ? "Sim" : "Não"}
 						/>
 						<InfoRow
 							label="Criado em"
-							value={new Date(user.created_at).toLocaleDateString("pt-BR", {
+							value={new Date(user.createdAt).toLocaleDateString("pt-BR", {
 								day: "2-digit",
 								month: "long",
 								year: "numeric",
